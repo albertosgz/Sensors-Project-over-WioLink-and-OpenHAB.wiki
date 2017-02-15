@@ -91,7 +91,7 @@ LoadModule ssl_module modules/mod_ssl.so
 ServerAdmin foobar@gmail.com
 ServerName 192.168.20.37
 ```
-Here the [link](sample_files/httpd.conf) to the file
+Here the [link](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/tree/master/sample_files/httpd.conf) to the file
 
 #### httpd-ssl.conf
 In bold the lines modified.
@@ -121,7 +121,7 @@ Listen 10443
 </VirtualHost>                                  
 
 ```
-Here the [link](sample_files/httpd-ssl.conf) to the file
+Here the [link](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/tree/master/sample_files/httpd-ssl.conf) to the file
 
 #### httpd-vhosts.conf
 In bold the lines modified.
@@ -142,7 +142,7 @@ NameVirtualHost 192.168.20.37:10080
     ProxyPassReverse /v1/node/resources http://127.0.0.1:10090/v1/node/resources
 </VirtualHost>
 ```
-[Here the link](sample_files/httpd-vhosts.conf) to the file
+[Here the link](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/tree/master/sample_files/httpd-vhosts.conf) to the file
 
 ### Unresolved issue connecting to server by http
 I can't connect to 10080 port from the app. I have to connect to 10443 instead. I don't know why. But I don't have time to dig into more.
