@@ -110,8 +110,11 @@ Certificate was added to keystore
 
 C:\Program Files (x86)\Java\jre1.8.0_121\bin>
 ```
+3. And finally restart the OpenHab2 instance.
+3.1. Close the window
+3.2. `Run start.bat`
 
 Check out next links to know more about it.
-http://superuser.com/questions/97201/how-to-save-a-remote-server-ssl-certificate-locally-as-a-file
-https://docs.oracle.com/javase/tutorial/security/toolsign/rstep2.html
-http://stackoverflow.com/questions/6908948/java-sun-security-provider-certpath-suncertpathbuilderexception-unable-to-find
+* http://superuser.com/questions/97201/how-to-save-a-remote-server-ssl-certificate-locally-as-a-file
+* https://docs.oracle.com/javase/tutorial/security/toolsign/rstep2.html
+* http://stackoverflow.com/questions/6908948/java-sun-security-provider-certpath-suncertpathbuilderexception-unable-to-find
