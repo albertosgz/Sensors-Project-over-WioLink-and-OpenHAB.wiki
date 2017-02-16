@@ -452,3 +452,69 @@ root@6eb39587ebce:~/esp8266_iot_node# root@lumisenesors:/home/lumi-senesors#
 
 ## Adding the sensors to the server through the mobile app
 Now we can add all sensors we need.
+
+### Connect to the new server
+Follow this [link](https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide#4-how-to-use-the-local-servers) to setup the custom server in the app.
+Below I copy the text:
+1. Logout your App if you already logged into one of the Seeed servers.
+2. At the login interface, click "Server Location"
+3. Select "Customize Server", and then input the URL of your private server. e.g. http://your-ip-address:8080 or https://your-ip-address . Then "Save".
+4. Sign up new account and login.
+This is the video tutorial - https://youtu.be/qIdtKa0-xvs
+
+### Add sensors
+Here there is [link](http://wiki.seeed.cc/Wio_Link/#get-started) to add the sensors to the server by mobile app, until step 5.
+This guide is intended to add the LED sensor, but you can infer how to do with all possible sensors.
+Below the steps:
+
+A smartphone is needed as well (Android OS version 4.1 or advanced, iOS version 7 or advanced)
+
+1. Install Android/iOS App
+You need to install the Wio Link App to manage and configure your Wio Link devices.
+
+Download the Android or iOS App and install. Or you can go to App Store of Apple or Google Market and search “Wio Link”, you will find it.
+
+_Note: Make sure your Android OS version is 4.1 or advanced, iOS version is 7 or advanced._
+
+2. Create your Account
+If it is your first time to use Wio APP, it may require GPS authorization, please approve it, then sign up.
+If you already have an account, check the server location before logging in.
+Note
+
+_Please pay attention to the server location, because wrong server location will lead to failure when connecting to Wio Link._
+![sign in](https://github.com/SeeedDocument/Wio_Node/raw/master/pictures/Wio%20App/sign%20in%2Blog%20in%2Bchoose%20server.png)
+
+
+3. Connect Wio Link Wi-Fi AP
+Push and hold the CONFIG button until the blue LED turns into breathing mode (i.e. blinking with fade in & fade out effect). It means that Wio Link has turned to configuration mode successfully and can be detected by the Wio App.
+![config button](https://github.com/SeeedDocument/Wio_Link/raw/master/image/WioLink_Configure-middle.png)
+
+Push “Add your first Device”.
+Choose Wio Link
+“Go to Wi-Fi list” will lead you to the Wi-Fi setting interface of your smartphone. *Not choose the wifi from the list of the APP, but from the phone!*
+![adding board](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Step3-1new.png)
+
+If you have successfully made the blue LED turn into breathing mode, you will find the Wio Link in the Wi-Fi list, connect to it!(Usually it is not called Wio Link in the Wi-Fi list, in the example, mine is Wio_8B2F12, you may find one named wio_xxxxxx in your list.)
+Once connected, you will receive a notice, then you can go back to the app
+Next step is connecting to the Wi-Fi of your home or company
+![setting wifi](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Step3-2.png)
+
+If there is password pf the Wi-Fi you want to connect, it may require you to enter the password
+Consider that you may need to connect more than 1 Wio device in the future, a special name will make you distinguish them from each other easily.
+![add new board](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Step3-3.png)
+
+4. Virtually interconnect modules with Wio Link and update firmware
+Click the Wio Link and you will be in the main interface.
+There are 6 grove connectors, select the first one on the left.
+Because LED is output devices. Choose output category
+Find the icon that looks like a bulb, choose it.
+Then you will find the bottom rectangle button becomes red and “View API” becomes “Update Firmware”. Choose “Update Firmware”
+![setting up firmware](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Step4.png)
+
+Since you selected the Digital 0 port to connect with LED in the APP, you need to connect the real Grove-LED to Digital 0 port of Wio Link too.
+![board connected](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Wio_Link_Grove_LED%20middle.JPG)
+
+5. Test application using APIs
+Now that you have successfully connect the LED to Wio Link, click “View API” to check the API of Wio Link
+Input “1” or “0” in the “Test Request” area, and click “Post” button and see what will happen.
+![API](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Step5.png)
