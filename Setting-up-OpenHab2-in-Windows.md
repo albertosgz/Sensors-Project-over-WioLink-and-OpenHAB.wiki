@@ -3,6 +3,7 @@
 These are the versions I'm used:
 * openHAB Rest API Version: 0.9.0.b4
 * HABDroid version: 1.8.0.5
+* Windows 10
 
 ## Install OpenHAB
 Dowload OpenHAB zip package
