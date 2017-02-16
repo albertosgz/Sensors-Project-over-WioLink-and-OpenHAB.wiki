@@ -1,11 +1,14 @@
 # Guides to follow
 
 I follow the official guide, in the [Seeed Studio github account](https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide).
+
 To install docker I follow [the official guide](https://docs.docker.com/engine/installation/linux/ubuntu/) too.
 
 # Personal steps
 Below all the steps I made, just in case the guides are not clear enough.
+We assume the server is running over the IP 192.138.20.118, and there is no other process running in ports 80 and 443.
 
+## Starting getting last packages
 ```
 lumi-senesors@lumisenesors:~$ sudo su
 root@lumisenesors:/home/lumi-senesors# apt-get update
@@ -28,7 +31,10 @@ Get:16 http://ca.archive.ubuntu.com/ubuntu xenial-backports/main amd64 DEP-11 Me
 Fetched 2,210 kB in 1s (1,727 kB/s)                                   
 AppStream cache update completed, but some metadata was ignored due to errors.
 Reading package lists... Done
+```
 
+## Install Apache2
+```
 root@lumisenesors:/home/lumi-senesors# apt-get install apache2
 Reading package lists... Done
 Building dependency tree       
@@ -140,26 +146,11 @@ To activate the new configuration, you need to run:
 root@lumisenesors:/home/lumi-senesors# service apache2 restart
 
 root@lumisenesors:/home/lumi-senesors# mkdir /etc/apache2/ssl
+```
 
-root@lumisenesors:/home/lumi-senesors# ifconfig
-ens160    Link encap:Ethernet  HWaddr 00:0c:29:13:ba:d1  
-          inet addr:192.168.20.118  Bcast:192.168.23.255  Mask:255.255.252.0
-          inet6 addr: fe80::1735:628e:61a5:f4e7/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:323842 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:35601 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000 
-          RX bytes:134626171 (134.6 MB)  TX bytes:2397125 (2.3 MB)
-
-lo        Link encap:Local Loopback  
-          inet addr:127.0.0.1  Mask:255.0.0.0
-          inet6 addr: ::1/128 Scope:Host
-          UP LOOPBACK RUNNING  MTU:65536  Metric:1
-          RX packets:349 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:349 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1 
-          RX bytes:30365 (30.3 KB)  TX bytes:30365 (30.3 KB)
-
+## Enable HTTPS
+Create certificates and enable SSL serving by Apache
+```
 root@lumisenesors:/home/lumi-senesors# openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/apache2/ssl/apache.key -out /etc/apache2/ssl/apache.crt
 Generating a 2048 bit RSA private key
 .......................+++
@@ -176,10 +167,10 @@ If you enter '.', the field will be left blank.
 Country Name (2 letter code) [AU]:US
 State or Province Name (full name) [Some-State]:NY
 Locality Name (eg, city) []:Hyde Park
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:Mariapolis Luminosa
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:Foo Bar
 Organizational Unit Name (eg, section) []:Maintenance Team
 Common Name (e.g. server FQDN or YOUR name) []:192.168.20.118
-Email Address []:luminosa.servers@gmail.com
+Email Address []:foobar@gmail.com
 
 root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-available/default-ssl.conf 
 
@@ -191,7 +182,13 @@ To activate the new configuration, you need to run:
 root@lumisenesors:/home/lumi-senesors# service apache2 restart
 
 root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-available/default-ssl.conf 
+```
 
+## Enable Firewall
+I enable it, as the guide said, but in my case is still inactive, and works like a charm.
+It would be better to active it in case is accessible from outside, but for our purpose, this server will be serving only internally in the private network.
+
+```
 root@lumisenesors:/home/lumi-senesors# ufw status
 Status: inactive
 root@lumisenesors:/home/lumi-senesors# ufw app list
@@ -205,7 +202,9 @@ Rules updated
 Rules updated (v6)
 root@lumisenesors:/home/lumi-senesors# ufw status
 Status: inactive
-
+```
+## Enable the reverse proxy
+```
 root@lumisenesors:/home/lumi-senesors# a2enmod proxy
 Enabling module proxy.
 To activate the new configuration, you need to run:
@@ -222,10 +221,20 @@ Module proxy already enabled
 Enabling module proxy_wstunnel.
 To activate the new configuration, you need to run:
   service apache2 restart
+```
+## Setting up Apache with the code from guide
+
+Here there are the links to the files of this example:
+* [000-default.conf](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/000-default.conf)
+* [default-ssl.conf](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/default-ssl.conf)
+
+```
 root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/default-ssl.conf 
+
 root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/000-default.conf 
-root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/000-default.conf 
+
 root@lumisenesors:/home/lumi-senesors# service apache2 restart
+
 root@lumisenesors:/home/lumi-senesors# sudo apt-get install -y --no-install-recommends \
 >     apt-transport-https \
 >     ca-certificates \
@@ -266,6 +275,10 @@ Setting up apt-transport-https (1.2.19) ...
 Setting up python3-software-properties (0.96.20.5) ...
 Setting up software-properties-common (0.96.20.5) ...
 Setting up software-properties-gtk (0.96.20.5) ...
+```
+
+## Installing Docker for Ubuntu 16.04
+```
 root@lumisenesors:/home/lumi-senesors# curl -fsSL https://apt.dockerproject.org/gpg | sudo apt-key add -
 OK
 root@lumisenesors:/home/lumi-senesors# apt-key fingerprint 58118E89F3A912897C070ADBF76221572C52609D
@@ -368,7 +381,10 @@ Share images, automate workflows, and more with a free Docker ID:
 
 For more examples and ideas, visit:
  https://docs.docker.com/engine/userguide/
+```
 
+## Installing docker imaging of Wio Link Server
+```
 root@lumisenesors:/home/lumi-senesors# docker pull killingjacky/wio_link
 Using default tag: latest
 latest: Pulling from killingjacky/wio_link
@@ -410,6 +426,8 @@ CONTAINER ID        IMAGE                   COMMAND                  CREATED    
 6eb39587ebce        killingjacky/wio_link   "/bin/sh -c '/etc/..."   10 seconds ago      Up 8 seconds        0.0.0.0:8000-8001->8000-8001/tcp, 0.0.0.0:8081->8081/tcp, 127.0.0.1:8080->8080/tcp   p1
 root@lumisenesors:/home/lumi-senesors# docker attach p1
 ```
+
+## Configuring docker image
 I'm inside the container to setup the IP of the server. In this case `192.168.20.118`.
 ```
 root@6eb39587ebce:~/esp8266_iot_node# 
@@ -424,4 +442,5 @@ esp8266: started
 root@6eb39587ebce:~/esp8266_iot_node# root@lumisenesors:/home/lumi-senesors# 
 ```
 
+## Adding the sensors to the server through the mobile app
 Now we can add all sensors we need.
