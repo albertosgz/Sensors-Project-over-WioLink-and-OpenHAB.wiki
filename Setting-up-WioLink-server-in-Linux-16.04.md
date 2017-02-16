@@ -434,7 +434,13 @@ I'm inside the container to setup the IP of the server. In this case `192.168.20
 ```
 root@6eb39587ebce:~/esp8266_iot_node# 
 root@6eb39587ebce:~/esp8266_iot_node# vim /root/esp8266_iot_node/config.py
-
+```
+Set the IP to next parameter:
+```
+vhost_url_base = 'https://192.168.20.39'
+```
+And then continue with the settings.
+```
 root@6eb39587ebce:~/esp8266_iot_node# supervisorctl stop esp8266
 esp8266: stopped
 
