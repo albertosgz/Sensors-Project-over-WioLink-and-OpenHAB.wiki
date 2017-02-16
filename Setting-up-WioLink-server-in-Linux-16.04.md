@@ -1,6 +1,6 @@
 # Guides to follow
 
-I follow the official guide, in the [Seeed Studio github account](https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide).
+I follow the official guide, in the [Seeed Studio github account](https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide). Is enough from 1.1 to 1.3.
 
 Although I am installing the WioLink in a Ubuntu 16.04 and the official guide refers to a link to install Apache in a Ubuntu 14.04, I have to say that I didn't have any issue about. So you can follow the instructions to install Apache, even if they are oriented to 14.04 Ubuntu.
 
@@ -8,7 +8,7 @@ To install docker I follow [the official guide](https://docs.docker.com/engine/i
 
 # Personal steps
 Below all the steps I made, just in case the guides are not clear enough.
-We assume the server is running over the IP 192.138.20.39, and there is no other process running in ports 80 and 443.
+We assume the server is running over the IP `192.138.20.39`, and there is no other process running in ports 80 and 443.
 
 ## Starting getting last packages
 ```
