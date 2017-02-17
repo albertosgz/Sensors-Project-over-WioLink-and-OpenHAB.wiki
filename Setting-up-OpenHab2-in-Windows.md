@@ -25,7 +25,16 @@ http://docs.openhab.org/installation/windows.html
 TODO
 
 ## Change Port of OH2 instance
-TODO
+Set this variable inside the start.bat file:
+```
+set OPENHAB_HTTP_PORT=9999
+```
+Get from the [OH2 forum](https://community.openhab.org/t/changing-port-number-on-openhab-2-0/2300/45)
+
+For further info, check out:
+* https://community.openhab.org/t/changing-port-number-on-openhab-2-0/2300
+* https://community.openhab.org/t/oh2-on-different-port/6180/4
+* https://community.openhab.org/t/no-access-to-openhab2-via-port-8080/6080/4
 
 ## Set up myopenhab.org connection
 Basically, I follow the site where OpenHAB announce the new feature: [www.myopenhab.org](http://www.myopenhab.org/)
