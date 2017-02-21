@@ -27,7 +27,8 @@ TODO
 ## Change Port of OH2 instance
 Set this variable inside the start.bat file:
 ```
-set OPENHAB_HTTP_PORT=9999
+set OPENHAB_HTTP_PORT=8888
+set OPENHAB_HTTPS_PORT=9999
 ```
 Get from the [OH2 forum](https://community.openhab.org/t/changing-port-number-on-openhab-2-0/2300/45)
 
