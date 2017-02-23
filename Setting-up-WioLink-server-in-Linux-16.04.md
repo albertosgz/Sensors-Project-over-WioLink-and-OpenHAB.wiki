@@ -8,7 +8,7 @@ To install docker I follow [the official guide](https://docs.docker.com/engine/i
 
 # Personal steps
 Below all the steps I made, just in case the guides are not clear enough.
-We assume the server is running over the IP `192.138.20.39`, and there is no other process running in ports 80 and 443.
+We assume the server is running over the IP `192.168.20.39`, and there is no other process running in ports 80 and 443.
 
 ## Starting getting last packages
 ```
