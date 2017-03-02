@@ -1,6 +1,9 @@
 ## Deploy Sensors Firmware server
 
-** Install the Wio Link server in Windows is experimental **
+
+***
+**_INSTALL THE WIO LINK SERVER IN WINDOWS IS EXPERIMENTAL_**
+***
 
 The guide to follow to deploy the server is [here](https://github.com/Seeed-Studio/Wio_Link/wiki/Server%20Deployment%20Guide). But is oriented to linux systems, and we have to install it in a server, with the ports 8080, and so, that the guide uses, already in use. Follow the guide, keeping in mind that:
 - The SO is Windows 10 Pro
