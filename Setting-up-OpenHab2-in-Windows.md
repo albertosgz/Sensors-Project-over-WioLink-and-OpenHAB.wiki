@@ -128,3 +128,9 @@ Check out next links to know more about it.
 * http://superuser.com/questions/97201/how-to-save-a-remote-server-ssl-certificate-locally-as-a-file
 * https://docs.oracle.com/javase/tutorial/security/toolsign/rstep2.html
 * http://stackoverflow.com/questions/6908948/java-sun-security-provider-certpath-suncertpathbuilderexception-unable-to-find
+
+## Where to check out the logs
+
+The logs are in subfolders of OpenHAB folder. In:
+* `\userdata\logs\events.log`
+* `\userdata\logs\openhab.log`
