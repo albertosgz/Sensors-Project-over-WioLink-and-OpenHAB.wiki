@@ -1,8 +1,27 @@
-# Guides to follow
+# WioLink Server over linux
+
+WioLink Firmware Server is necessary to setup the firmware that the boards need in order to get working the sensors and actuators.
+
+This server will act too as a proxy between the sensors/actuators and 3rd parties, like OpenHAB2.
+
+## System requirements
+
+1. Lubuntu 16.04 LTS Desktop Version 64bits.
+
+   In order to use as less resources as possible, we decided to set a Lubuntu instead of Ubuntu, since ships with a lighter desktop. Follow any Ubuntu guide to install it, since their installation procedure are quite similar.
+
+   In any case, I leave you [here](https://help.ubuntu.com/community/Lubuntu/InstallingLubuntu) a generic installation procedure written by the Ubuntu community. But you can google for any other one.
+
+
+2. Internet Connection
+
+   Just to install all packages. After that, is not necessary anymore.
+
+## Guides to follow
 
 I follow the official guide, in the [Seeed Studio github account](https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide). Is enough from 1.1 to 1.3.
 
-Although I am installing the WioLink in a Ubuntu 16.04 and the official guide refers to a link to install Apache in a Ubuntu 14.04, I have to say that I didn't have any issue about. So you can follow the instructions to install Apache, even if they are oriented to 14.04 Ubuntu.
+Although I am installing the WioLink Server in a Lubuntu 16.04 and the official guide refers to a link to install Apache in a Ubuntu 14.04, I have to say that I didn't have any issue about it. So you can follow the instructions to install Apache, even if they are oriented to 14.04 Ubuntu.
 
 To install docker I follow [the official guide](https://docs.docker.com/engine/installation/linux/ubuntu/) too.
 
@@ -52,7 +71,7 @@ The following NEW packages will be installed:
 0 upgraded, 9 newly installed, 0 to remove and 229 not upgraded.
 Need to get 1,537 kB of archives.
 After this operation, 6,350 kB of additional disk space will be used.
-Do you want to continue? [Y/n] 
+Do you want to continue? [Y/n]
 Get:1 http://ca.archive.ubuntu.com/ubuntu xenial/main amd64 libapr1 amd64 1.5.2-3 [86.0 kB]
 Get:2 http://ca.archive.ubuntu.com/ubuntu xenial/main amd64 libaprutil1 amd64 1.5.4-1build1 [77.1 kB]
 Get:3 http://ca.archive.ubuntu.com/ubuntu xenial/main amd64 libaprutil1-dbd-sqlite3 amd64 1.5.4-1build1 [10.6 kB]
@@ -175,7 +194,7 @@ Organizational Unit Name (eg, section) []:Maintenance Team
 Common Name (e.g. server FQDN or YOUR name) []:192.168.20.118
 Email Address []:foobar@gmail.com
 
-root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-available/default-ssl.conf 
+root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-available/default-ssl.conf
 
 root@lumisenesors:/home/lumi-senesors# a2ensite default-ssl.conf
 Enabling site default-ssl.
@@ -184,7 +203,7 @@ To activate the new configuration, you need to run:
 
 root@lumisenesors:/home/lumi-senesors# service apache2 restart
 
-root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-available/default-ssl.conf 
+root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-available/default-ssl.conf
 ```
 
 ## Enable Firewall
@@ -232,9 +251,9 @@ Here there are the links to the files of this example:
 * [default-ssl.conf](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/default-ssl.conf)
 
 ```
-root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/default-ssl.conf 
+root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/default-ssl.conf
 
-root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/000-default.conf 
+root@lumisenesors:/home/lumi-senesors# vim /etc/apache2/sites-enabled/000-default.conf
 
 root@lumisenesors:/home/lumi-senesors# service apache2 restart
 
@@ -361,7 +380,7 @@ Processing triggers for ureadahead (0.100.0-19) ...
 root@lumisenesors:/home/lumi-senesors# docker run hello-world
 Unable to find image 'hello-world:latest' locally
 latest: Pulling from library/hello-world
-78445dd45222: Pull complete 
+78445dd45222: Pull complete
 Digest: sha256:c5515758d4c5e1e838e9cd307f6c6a0d620b5e07e6f927b07d05f6d12a1ac8d7
 Status: Downloaded newer image for hello-world:latest
 
@@ -391,28 +410,28 @@ For more examples and ideas, visit:
 root@lumisenesors:/home/lumi-senesors# docker pull killingjacky/wio_link
 Using default tag: latest
 latest: Pulling from killingjacky/wio_link
-75a822cd7888: Pull complete 
-57de64c72267: Pull complete 
-4306be1e8943: Pull complete 
-871436ab7225: Pull complete 
-37c937b0ca47: Pull complete 
-608a51124afe: Pull complete 
-086c59e7b25f: Pull complete 
-21705250c086: Pull complete 
-455736e9593d: Pull complete 
-cf35bb1277e6: Pull complete 
-115f73e4137a: Pull complete 
-9554fad1a099: Pull complete 
-bcd6b85e6d87: Pull complete 
-cd8528c8f179: Pull complete 
-d80d6331308a: Pull complete 
-dc3eeb7c2d04: Pull complete 
-9e1b3a9ffdf9: Pull complete 
-58afcb3af68a: Pull complete 
-a4bd0d1a70fb: Pull complete 
-d961449e88e2: Pull complete 
-c397cdbe7906: Pull complete 
-f564dcfa3931: Pull complete 
+75a822cd7888: Pull complete
+57de64c72267: Pull complete
+4306be1e8943: Pull complete
+871436ab7225: Pull complete
+37c937b0ca47: Pull complete
+608a51124afe: Pull complete
+086c59e7b25f: Pull complete
+21705250c086: Pull complete
+455736e9593d: Pull complete
+cf35bb1277e6: Pull complete
+115f73e4137a: Pull complete
+9554fad1a099: Pull complete
+bcd6b85e6d87: Pull complete
+cd8528c8f179: Pull complete
+d80d6331308a: Pull complete
+dc3eeb7c2d04: Pull complete
+9e1b3a9ffdf9: Pull complete
+58afcb3af68a: Pull complete
+a4bd0d1a70fb: Pull complete
+d961449e88e2: Pull complete
+c397cdbe7906: Pull complete
+f564dcfa3931: Pull complete
 Digest: sha256:ee267a9c76873d9f427f0c8373b4eafbbff96e702da1e2472e0e1044cd5b7f03
 Status: Downloaded newer image for killingjacky/wio_link:latest
 
@@ -433,7 +452,7 @@ root@lumisenesors:/home/lumi-senesors# docker attach p1
 ## Configuring docker image
 I'm inside the container to setup the IP of the server. In this case `192.168.20.118`.
 ```
-root@6eb39587ebce:~/esp8266_iot_node# 
+root@6eb39587ebce:~/esp8266_iot_node#
 root@6eb39587ebce:~/esp8266_iot_node# vim /root/esp8266_iot_node/config.py
 ```
 Set the IP to next parameter:
@@ -448,7 +467,7 @@ esp8266: stopped
 root@6eb39587ebce:~/esp8266_iot_node# supervisorctl start esp8266
 esp8266: started
 
-root@6eb39587ebce:~/esp8266_iot_node# root@lumisenesors:/home/lumi-senesors# 
+root@6eb39587ebce:~/esp8266_iot_node# root@lumisenesors:/home/lumi-senesors#
 ```
 
 ## Adding the sensors to the server through the mobile app
@@ -519,3 +538,10 @@ Since you selected the Digital 0 port to connect with LED in the APP, you need t
 Now that you have successfully connect the LED to Wio Link, click “View API” to check the API of Wio Link
 Input “1” or “0” in the “Test Request” area, and click “Post” button and see what will happen.
 ![API](https://github.com/SeeedDocument/Wio_Link/raw/master/image/Step5.png)
+
+6. Get API URLs
+In order to setup the API URLs in the 3rd platforms, such as OpenHAB2, is easier if we send them by mail, and then copy and paste in a browser with several tabs in your usual workstation, instead of mobile.
+Inside the APP, press in the proper board, press the 3 dots in the up right corner, and then press in View API. From there you must be able to share the API via several ways, one of them via Mail. Is up to you to choose the easier way. To me it was to mail it to me.
+
+### Change the Wifi settings
+In case you need to change the Wifi settings, because for example you change the board location, follow next steps: Inside the APP, press in the proper board, press the 3 dots in the up right corner, and then press in Change Wi-Fi Network. A new procedure windows will came up.

@@ -22,7 +22,123 @@ http://docs.openhab.org/installation/windows.html
 * OpenHAB Cloud
 
 ## Set up the items and rules
-TODO
+
+I will explain each file in the directory `conf`.
+Here is the link to such folder in the github repository:
+https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/tree/master/sample_files/oh2/conf/
+
+### html
+
+I've just add some new icons for the 'forecast' widget in HAP Panel.
+More info [here](https://community.openhab.org/t/template-example-weather-binding/15869).
+
+### Icons
+
+I don't anything, all files came by default.
+
+### items
+
+**This file is important** since here are defined all objects used in OpenHAB2, from buttons to texts, to switches, etc.
+
+The files is self explained enough.
+
+### persistence
+
+I've added the default rules:
+https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/oh2/conf/persistence/rrd4j.persist
+
+The most important are:
+```
+// persistence strategies have a name and a definition and are referred to in the "Items" section
+Strategies {
+	  // for rrd charts, we need a cron strategy
+	  everyMinute : "0 * * * * ?"
+    everyHour : "0 0 * * * ?"
+    everyDay  : "0 0 0 * * ?"
+
+    // if no strategy is specified for an item entry below, the default list will be used
+    default = everyChange
+}
+
+Items {
+	// persist all items once a day and on every change and restore them from the db at startup
+    * : strategy = everyChange, everyMinute, restoreOnStartup
+}
+```
+Since apply to all items by default, it doesn't matter their names.
+
+### rules
+
+All the actions to take when something happen, from change a text when a sensor changes to send alerts.
+
+The files is self explained enough.
+
+### scripts
+
+No files.
+
+### services
+
+Some of the plugins need to be configured.
+In our case, I've set up [mail.cfg](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/oh2/conf/services/mail.cfg) and [weather.cfg](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/oh2/conf/services/weather.cfg) only.
+
+- mail.cfg
+
+  The important lines are:
+  ```
+  hostname=smtp.gmail.com
+  port=465
+  username=luminosa.servers@gmail.com
+  password=foobar
+  from=luminosa.servers@gmail.com
+  ssl=true
+  ```
+
+  To be able to send mail alerts, we are using gmail as a relay server.
+  For more info, check:
+  http://stackoverflow.com/questions/1783710/sending-an-email-using-commons-email-to-gmail
+  https://commons.apache.org/proper/commons-email/userguide.html
+
+- weather.cfg
+
+  To get the forecast information, from all provider available, we choose Weather Underground, because we use their mobile app very often, and we trust in their forecast good enough.
+
+  For the specific case of Mariapolis Luminosa, we set:
+  ```
+  apikey.Wunderground=1234567890
+  location.mariapolisluminosa.name=hydepark
+  location.mariapolisluminosa.latitude=41.783333
+  location.mariapolisluminosa.longitude=-73.9
+  location.mariapolisluminosa.provider=Wunderground
+  location.mariapolisluminosa.language=en
+  location.mariapolisluminosa.updateInterval=30
+  location.mariapolisluminosa.units=us
+  ```
+  You can choose the location name of your preference.
+
+  I used wikipedia to find out the geolocation coordinates of the town.
+  Sure there is another better way. I am open for suggestions ;)
+
+### sitemaps
+
+Configured the main BasicUI, the GUI used to see all items by browser and mobile app. This configuration **not apply** to HABPanel. The HABPanel is configured in the browser itself.
+
+The files is self explained enough.
+
+### sounds
+
+Came by default.
+
+### things
+
+Added next line to [demo.things file](https://github.com/albertosgz/Sensors-Project-over-WioLink-and-OpenHAB/blob/master/sample_files/oh2/conf/things/demo.things) to set the astro settings for Hyde Park, Mariapolis Luminosa it is.
+```
+astro:sun:mariapolisluminosa  [ geolocation="41.783333,-73.9", altitude=73, interval=60 ]
+```
+
+### transform
+
+Came by default.
 
 ## Change Port of OH2 instance
 Set this variable inside the start.bat file:
