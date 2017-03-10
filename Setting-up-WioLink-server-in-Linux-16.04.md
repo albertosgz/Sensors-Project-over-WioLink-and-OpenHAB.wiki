@@ -466,7 +466,10 @@ esp8266: stopped
 
 root@6eb39587ebce:~/esp8266_iot_node# supervisorctl start esp8266
 esp8266: started
+```
 
+And then, get out of the image pressing ctrl+p ctrl+q to quit the console. **Please note that do not use exit to logout the shell, that will cause the container stopped.**
+```
 root@6eb39587ebce:~/esp8266_iot_node# root@lumisenesors:/home/lumi-senesors#
 ```
 
